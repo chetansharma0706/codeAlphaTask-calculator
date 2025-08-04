@@ -1,0 +1,199 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.calculator {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  max-width: 400px;
+  width: 100%;
+}
+
+.display {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: right;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.display-previous {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 16px;
+  margin-bottom: 5px;
+  min-height: 20px;
+}
+
+.display-current {
+  color: white;
+  font-size: 32px;
+  font-weight: 300;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.btn {
+  border: none;
+  border-radius: 15px;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-number {
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+}
+
+.btn-operator {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  color: white;
+}
+
+.btn-function {
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+  color: white;
+}
+
+.btn-equals {
+  background: linear-gradient(135deg, #00b894, #00a085);
+  color: white;
+  grid-column: span 2;
+}
+
+.btn-zero {
+  grid-column: span 2;
+}
+
+.btn-clear {
+  background: linear-gradient(135deg, #fd79a8, #e84393);
+  color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .calculator {
+    padding: 20px;
+    margin: 10px;
+  }
+
+  .display-current {
+    font-size: 28px;
+  }
+
+  .btn {
+    min-height: 55px;
+    font-size: 18px;
+  }
+
+  .buttons {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 320px) {
+  .display-current {
+    font-size: 24px;
+  }
+
+  .btn {
+    min-height: 50px;
+    font-size: 16px;
+  }
+
+  .buttons {
+    gap: 10px;
+  }
+}
+
+/* Tablet styles */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .calculator {
+    max-width: 450px;
+  }
+
+  .btn {
+    min-height: 70px;
+    font-size: 22px;
+  }
+
+  .display-current {
+    font-size: 36px;
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 1025px) {
+  .calculator {
+    max-width: 400px;
+  }
+
+  .btn {
+    min-height: 65px;
+  }
+}
+
+/* Animation for button press feedback */
+@keyframes buttonPress {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.btn-pressed {
+  animation: buttonPress 0.1s ease;
+}
+
+/* Error state */
+.error {
+  color: #ff6b6b !important;
+}
